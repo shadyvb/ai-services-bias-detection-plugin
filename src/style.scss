@@ -1,0 +1,581 @@
+/**
+ * WP Inclusive Language Checker - Annotation-based Styles
+ *
+ * Custom styles for the annotation-based inclusive language checker.
+ *
+ * @package WPInclusiveLanguageChecker
+ * @since 1.0.0
+ */
+
+/* ===== SIDEBAR STYLES ===== */
+
+/* Plugin Sidebar */
+.ilc-plugin-sidebar {
+	.ilc-sidebar-content {
+		padding: 16px;
+	}
+
+	.ilc-description {
+		color: #50575e;
+		font-size: 14px;
+		line-height: 1.4;
+		margin-bottom: 20px;
+	}
+}
+
+/* Check Button Container */
+.ilc-check-button-container {
+	.ilc-check-button {
+		width: 100%;
+		margin-bottom: 12px;
+		justify-content: center;
+
+		.components-spinner {
+			margin-right: 8px;
+		}
+	}
+
+	.ilc-clear-button {
+		width: 100%;
+		margin-bottom: 16px;
+	}
+
+	.ilc-error-notice {
+		margin-bottom: 16px;
+	}
+
+	.ilc-no-content-message {
+		color: #6c757d;
+		font-style: italic;
+		text-align: center;
+		margin: 16px 0;
+		font-size: 14px;
+	}
+}
+
+/* Results Summary */
+.ilc-results-summary {
+	margin-top: 16px;
+	padding: 12px;
+	background-color: #f6f7f7;
+	border-radius: 4px;
+	border-left: 4px solid #007cba;
+
+	.ilc-summary-text {
+		margin: 0 0 8px 0;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.4;
+		color: #1e1e1e;
+	}
+
+	.ilc-help-text {
+		margin: 0;
+		font-size: 12px;
+		color: #50575e;
+		font-style: italic;
+	}
+}
+
+/* ===== ANNOTATION STYLES ===== */
+
+/* Base Annotation Styles */
+.is-annotated-by-inclusive-language-checker {
+	position: relative;
+	cursor: help;
+	transition: opacity 0.2s ease;
+
+	&:hover {
+		opacity: 0.85;
+	}
+}
+
+/* Severity-based Annotation Styles */
+.is-annotated-by-inclusive-language-checker.ilc-severity-high {
+	background-color: rgba(214, 54, 56, 0.15);
+	border-bottom: 2px solid #d63638;
+	color: inherit;
+}
+
+.is-annotated-by-inclusive-language-checker.ilc-severity-medium {
+	background-color: rgba(214, 119, 9, 0.15);
+	border-bottom: 2px solid #d67709;
+	color: inherit;
+}
+
+.is-annotated-by-inclusive-language-checker.ilc-severity-low {
+	background-color: rgba(0, 124, 186, 0.15);
+	border-bottom: 2px solid #007cba;
+	color: inherit;
+}
+
+/* ===== TOOLTIP STYLES ===== */
+
+/* Annotation Tooltip */
+.ilc-annotation-tooltip {
+	background: #1e1e1e;
+	color: #ffffff;
+	border-radius: 6px;
+	padding: 12px;
+	font-size: 13px;
+	line-height: 1.4;
+	box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+	max-width: 320px;
+	z-index: 999999;
+
+	/* Tooltip Arrow */
+	&::before {
+		content: '';
+		position: absolute;
+		top: -6px;
+		left: 20px;
+		width: 0;
+		height: 0;
+		border-left: 6px solid transparent;
+		border-right: 6px solid transparent;
+		border-bottom: 6px solid #1e1e1e;
+	}
+}
+
+.ilc-tooltip-header {
+	margin-bottom: 8px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+
+	.ilc-severity-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px 8px;
+		border-radius: 10px;
+		font-size: 10px;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+
+		&.ilc-severity-high {
+			background-color: #d63638;
+			color: #ffffff;
+		}
+
+		&.ilc-severity-medium {
+			background-color: #d67709;
+			color: #ffffff;
+		}
+
+		&.ilc-severity-low {
+			background-color: #007cba;
+			color: #ffffff;
+		}
+	}
+
+	.ilc-category {
+		font-size: 11px;
+		color: #a7aaad;
+		font-weight: 500;
+	}
+}
+
+.ilc-tooltip-body {
+	margin-bottom: 8px;
+
+	.ilc-issue-text,
+	.ilc-suggestion,
+	.ilc-reason {
+		margin-bottom: 8px;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		strong {
+			color: #ffffff;
+			font-weight: 600;
+		}
+	}
+}
+
+.ilc-tooltip-footer {
+	border-top: 1px solid #3c434a;
+	padding-top: 6px;
+
+	small {
+		color: #8c8f94;
+		font-size: 11px;
+	}
+}
+
+/* ===== MODAL STYLES ===== */
+
+/* Modal Container */
+#ilc-modal-container {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 999999;
+}
+
+.ilc-modal-backdrop {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.7);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.ilc-modal {
+	background: #ffffff;
+	border-radius: 8px;
+	max-width: 500px;
+	width: 100%;
+	max-height: 80vh;
+	overflow-y: auto;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ilc-modal-header {
+	padding: 20px 20px 16px;
+	border-bottom: 1px solid #e0e0e0;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+
+	.ilc-modal-title {
+		margin: 0;
+		font-size: 18px;
+		font-weight: 600;
+		color: #1e1e1e;
+		flex: 1;
+		line-height: 1.3;
+
+		.ilc-severity-badge {
+			display: inline-flex;
+			align-items: center;
+			padding: 4px 10px;
+			border-radius: 12px;
+			font-size: 10px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+			margin-right: 8px;
+
+			&.ilc-severity-high {
+				background-color: #d63638;
+				color: #ffffff;
+			}
+
+			&.ilc-severity-medium {
+				background-color: #d67709;
+				color: #ffffff;
+			}
+
+			&.ilc-severity-low {
+				background-color: #007cba;
+				color: #ffffff;
+			}
+		}
+	}
+
+	.ilc-modal-close {
+		background: none;
+		border: none;
+		font-size: 24px;
+		cursor: pointer;
+		color: #6c757d;
+		padding: 0;
+		line-height: 1;
+
+		&:hover {
+			color: #1e1e1e;
+		}
+	}
+}
+
+.ilc-modal-body {
+	padding: 20px;
+
+	.ilc-issue-section,
+	.ilc-suggestion-section,
+	.ilc-reason-section,
+	.ilc-education-section {
+		margin-bottom: 20px;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		h3 {
+			margin: 0 0 8px 0;
+			font-size: 14px;
+			font-weight: 600;
+			color: #3c434a;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		p {
+			margin: 0;
+			font-size: 15px;
+			line-height: 1.5;
+			color: #1e1e1e;
+		}
+	}
+
+	.ilc-found-text,
+	.ilc-suggestion-text {
+		font-weight: 600;
+		color: #2c3338;
+		background-color: #f6f7f7;
+		padding: 8px 12px;
+		border-radius: 4px;
+		font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+	}
+}
+
+.ilc-modal-footer {
+	padding: 16px 20px 20px;
+	border-top: 1px solid #e0e0e0;
+	text-align: right;
+
+	.ilc-button-secondary {
+		background: #f6f7f7;
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		color: #2c3338;
+		cursor: pointer;
+		font-size: 14px;
+		font-weight: 500;
+		padding: 8px 16px;
+
+		&:hover {
+			background: #f0f0f1;
+			border-color: #8c8f94;
+		}
+	}
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 782px) {
+	.ilc-plugin-sidebar .ilc-sidebar-content {
+		padding: 12px;
+	}
+
+	.ilc-annotation-tooltip {
+		max-width: 280px;
+		font-size: 12px;
+	}
+
+	.ilc-modal {
+		margin: 10px;
+		max-height: 90vh;
+	}
+
+	.ilc-modal-header,
+	.ilc-modal-body,
+	.ilc-modal-footer {
+		padding: 16px;
+	}
+}
+
+/* ===== DARK MODE SUPPORT ===== */
+
+@media (prefers-color-scheme: dark) {
+	.ilc-results-summary {
+		background-color: #2a2a2a;
+		border-left-color: #4f94d4;
+	}
+
+	.ilc-results-summary .ilc-summary-text {
+		color: #f0f0f0;
+	}
+
+	.ilc-results-summary .ilc-help-text {
+		color: #a7aaad;
+	}
+
+	.ilc-annotation-tooltip {
+		background: #2c3338;
+		color: #f0f0f0;
+
+		&::before {
+			border-bottom-color: #2c3338;
+		}
+	}
+
+	.ilc-tooltip-footer {
+		border-top-color: #50575e;
+	}
+
+	.ilc-modal {
+		background: #1e1e1e;
+		color: #f0f0f0;
+	}
+
+	.ilc-modal-header {
+		border-bottom-color: #2f2f2f;
+	}
+
+	.ilc-modal-header .ilc-modal-title {
+		color: #f0f0f0;
+	}
+
+	.ilc-modal-body .ilc-found-text,
+	.ilc-modal-body .ilc-suggestion-text {
+		background-color: #2a2a2a;
+		color: #f0f0f0;
+	}
+
+	.ilc-modal-footer {
+		border-top-color: #2f2f2f;
+	}
+
+	.ilc-button-secondary {
+		background: #2a2a2a;
+		border-color: #3c434a;
+		color: #f0f0f0;
+
+		&:hover {
+			background: #3c434a;
+		}
+	}
+}
+
+/* ===== ACCESSIBILITY IMPROVEMENTS ===== */
+
+@media (prefers-reduced-motion: reduce) {
+	.is-annotated-by-inclusive-language-checker {
+		transition: none;
+	}
+}
+
+/* Focus States */
+.ilc-check-button:focus,
+.ilc-clear-button:focus {
+	outline: 2px solid #007cba;
+	outline-offset: 2px;
+}
+
+.ilc-modal-close:focus {
+	outline: 2px solid #007cba;
+	outline-offset: 2px;
+}
+
+/* ===== HIGH CONTRAST MODE ===== */
+
+@media (prefers-contrast: high) {
+	.is-annotated-by-inclusive-language-checker.ilc-severity-high {
+		background-color: #ffffff;
+		color: #d63638;
+		border-bottom-width: 3px;
+	}
+
+	.is-annotated-by-inclusive-language-checker.ilc-severity-medium {
+		background-color: #ffffff;
+		color: #d67709;
+		border-bottom-width: 3px;
+	}
+
+	.is-annotated-by-inclusive-language-checker.ilc-severity-low {
+		background-color: #ffffff;
+		color: #007cba;
+		border-bottom-width: 3px;
+	}
+
+	.ilc-annotation-tooltip {
+		border: 2px solid #ffffff;
+	}
+
+	.ilc-modal {
+		border: 3px solid #000000;
+	}
+}
+
+// Tooltip styles
+.ilc-annotation-tooltip {
+	background: rgba(0, 0, 0, 0.9);
+	color: white;
+	padding: 12px;
+	border-radius: 6px;
+	font-size: 13px;
+	line-height: 1.4;
+	max-width: 300px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	pointer-events: auto;
+	z-index: 999999;
+
+	.ilc-tooltip-header {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-bottom: 8px;
+
+		.ilc-severity {
+			background: rgba(255, 255, 255, 0.2);
+			padding: 2px 6px;
+			border-radius: 3px;
+			font-size: 11px;
+			text-transform: uppercase;
+			font-weight: bold;
+
+			&.ilc-severity-high {
+				background: rgba(220, 38, 127, 0.8);
+			}
+
+			&.ilc-severity-medium {
+				background: rgba(251, 146, 60, 0.8);
+			}
+
+			&.ilc-severity-low {
+				background: rgba(59, 130, 246, 0.8);
+			}
+		}
+
+		.ilc-category {
+			font-weight: 600;
+			opacity: 0.9;
+		}
+	}
+
+	.ilc-tooltip-content {
+		margin-bottom: 8px;
+
+		p {
+			margin: 0 0 6px;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+
+		.ilc-suggestion {
+			strong {
+				color: #fbbf24;
+			}
+		}
+
+		.ilc-reason {
+			opacity: 0.85;
+			font-size: 12px;
+		}
+	}
+
+	.ilc-tooltip-footer {
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+		padding-top: 6px;
+
+		small {
+			opacity: 0.7;
+			font-style: italic;
+		}
+	}
+}

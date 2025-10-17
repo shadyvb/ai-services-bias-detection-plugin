@@ -1,0 +1,44 @@
+{
+  "name": "wp-inclusive-language-checker",
+  "version": "1.0.0",
+  "description": "WordPress plugin that uses AI to check post content for inclusive language issues",
+  "main": "inclusive-language-checker.php",
+  "scripts": {
+    "build": "wp-scripts build",
+    "start": "wp-scripts start",
+    "check-engines": "wp-scripts check-engines",
+    "check-licenses": "wp-scripts check-licenses",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "lint:pkg-json": "wp-scripts lint-pkg-json",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "test:e2e": "wp-scripts test-e2e",
+    "test:unit": "wp-scripts test-unit-js"
+  },
+  "keywords": [
+    "wordpress",
+    "plugin",
+    "inclusive-language",
+    "ai",
+    "gemini",
+    "accessibility"
+  ],
+  "author": "Shady Sharaf",
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "@wordpress/scripts": "^27.0.0"
+  },
+  "dependencies": {
+    "@wordpress/annotations": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "wp-env": {
+    "plugin-dir": "wp-inclusive-language-checker",
+    "plugin-name": "WP Inclusive Language Checker"
+  }
+}
